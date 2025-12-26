@@ -1,0 +1,1078 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2f7edc;
+    --text-primary: #222222;
+    --text-secondary: #4f4f4f;
+    --text-light: #9b9b9b;
+    --bg-light: #F1F5F8;
+    --bg-white: #FFFFFF;
+    --border-color: #e2e2e2;
+    --sidebar-width: 216px;
+    --sidebar-collapsed: 56px;
+    --header-height: 66px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--bg-light);
+    border-right: 1px solid var(--border-color);
+    z-index: 1000;
+    transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+.sidebar-header {
+    padding: 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sidebar.collapsed .sidebar-header {
+    padding: 10px 0;
+    justify-content: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logo-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.sidebar-nav {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-collapse {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 6px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 4px auto 6px;
+}
+
+.sidebar.collapsed .sidebar-collapse {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+    background-color: var(--bg-white);
+    border-left: 3px solid var(--primary-color);
+}
+
+.sidebar.collapsed .logo span,
+.sidebar.collapsed .nav-item span {
+    display: none;
+}
+
+.sidebar.collapsed .nav-item {
+    justify-content: center;
+    padding: 12px 0;
+    gap: 0;
+}
+
+.sidebar.collapsed .sidebar-nav {
+    align-items: center;
+    gap: 12px;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.3s ease;
+    background-color: var(--bg-light);
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: var(--sidebar-collapsed);
+}
+
+.app-header {
+    background-color: var(--bg-white);
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: var(--header-height);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 16px;
+    background-color: var(--bg-white);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.btn-secondary {
+    background-color: var(--bg-white);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.view-container {
+    padding: 18px;
+}
+
+.calendar-card,
+.dashboard-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.doctor-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.doctor-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.weekday {
+    padding: 8px 6px;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.calendar-day {
+    min-height: 96px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px;
+    background-color: var(--bg-white);
+}
+
+.dashboard-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-input {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-white);
+    color: var(--text-primary);
+    font-size: 14px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.search-input {
+    padding-left: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239b9b9b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 16px 16px;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2f7edc;
+    --primary-hover: #256cc3;
+    --danger-color: #FF6B6B;
+    --success-color: #6fcf83;
+    --text-primary: #222222;
+    --text-secondary: #4f4f4f;
+    --text-light: #9b9b9b;
+    --border-color: #e2e2e2;
+    --bg-light: #F1F5F8;
+    --bg-white: #FFFFFF;
+    --sidebar-width: 216px;
+    --sidebar-collapsed: 60px;
+    --header-height: 66px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-light);
+    border-right: 1px solid var(--border-color);
+    transition: width 0.3s ease;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+.sidebar-header {
+    padding: 18px 18px 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logo-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.sidebar-collapse {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    line-height: 1;
+    margin-left:180px;
+}
+
+
+.sidebar-toggle {
+    display: none;
+}
+
+.sidebar-nav {
+    padding: 20px 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.nav-item:hover {
+    background-color: var(--bg-light);
+    color: var(--primary-color);
+}
+
+.nav-item.active {
+    background-color: var(--bg-light);
+    color: var(--primary-color);
+    border-left: 3px solid var(--primary-color);
+}
+
+.nav-item svg {
+    flex-shrink: 0;
+}
+
+.sidebar.collapsed .logo span,
+.sidebar.collapsed .nav-item span {
+    display: none;
+}
+
+.sidebar.collapsed .nav-item {
+    justify-content: center;
+    padding: 12px 0;
+    gap: 0;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.3s ease;
+    background-color: var(--bg-light);
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: var(--sidebar-collapsed);
+}
+
+.app-header {
+    background-color: var(--bg-white);
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: var(--header-height);
+}
+
+.page-title {
+    display: none;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-light);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+.btn-icon:hover {
+    color: var(--primary-color);
+}
+
+.view-container {
+    padding: 20px 24px 26px 24px;
+    max-width: 1260px;
+    margin: 0 auto;
+}
+
+.view-container.hidden {
+    display: none;
+}
+
+.calendar-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 12px 18px 12px;
+}
+
+.dashboard-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px 14px 18px 14px;
+}
+
+.calendar-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.calendar-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendar-header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-btn,
+.btn-icon.control-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-white);
+    padding: 0;
+    color: var(--text-secondary);
+}
+
+.control-btn:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.card-toggle {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-white);
+    padding: 0;
+    color: var(--text-secondary);
+    margin-left: 6px;
+}
+
+.calendar-card.card-collapsed .doctor-info,
+.calendar-card.card-collapsed .calendar-grid {
+    display: none;
+}
+
+.dashboard-card.card-collapsed .appointment-details {
+    display: none;
+}
+
+.calendar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 7px 10px;
+    background-color: var(--bg-white);
+}
+
+.calendar-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.view-select {
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    background-color: white;
+}
+
+.doctor-info {
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.doctor-line {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border-color);
+    margin-bottom: 15px;
+}
+
+.doctor-info span {
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.calendar-grid {
+    background-color: var(--bg-white);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.weekday {
+    padding: 15px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.weekday.friday {
+    color: var(--primary-color);
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background-color: var(--bg-white);
+}
+
+.calendar-day {
+    min-height: 120px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.calendar-day:hover {
+    background-color: #FAFAFA;
+}
+
+.calendar-day.other-month {
+    color: var(--text-light);
+    background-color: #FAFAFA;
+}
+
+.calendar-day.today {
+    background-color: #E3F2FD;
+}
+
+.day-number {
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.calendar-day.other-month .day-number {
+    color: var(--text-light);
+}
+
+.appointments-list {
+    margin-top: 5px;
+}
+
+.appointment-item {
+    background-color: var(--success-color);
+    color: white;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.appointment-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.appointment-item-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.appointment-item-time {
+    font-size: 10px;
+    opacity: 0.9;
+}
+
+.dashboard-header {
+    margin-bottom: 16px;
+}
+
+.dashboard-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.dashboard-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-input {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-white);
+    color: var(--text-primary);
+    font-size: 14px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.search-input {
+    padding-left: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239b9b9b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 16px 16px;
+}
+
+.appointment-details {
+    background-color: var(--bg-white);
+    border-radius: 8px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+}
+
+.appointment-details h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.appointments-table th {
+    background-color: var(--bg-light);
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.appointments-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.appointments-table tbody tr:hover {
+    background-color: var(--bg-light);
+}
+
+.table-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s ease;
+}
+
+.action-btn.edit {
+    color: var(--primary-color);
+}
+
+.action-btn.delete {
+    color: var(--danger-color);
+}
+
+.action-btn:hover {
+    opacity: 0.7;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-white);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.appointment-form {
+    padding: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width: 200px;
+    }
+
+    .calendar-day {
+        min-height: 80px;
+        padding: 8px;
+    }
+
+    .appointment-item {
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+}
+
+@media (max-width: 767px) {
+    .sidebar {
+        width: var(--sidebar-collapsed);
+    }
+
+    .sidebar.active {
+        width: var(--sidebar-width);
+    }
+
+    .sidebar-toggle {
+        display: flex;
+    }
+
+    .logo span,
+    .nav-item span {
+        display: none;
+    }
+
+    .logo-img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .sidebar.active .logo span,
+    .sidebar.active .nav-item span {
+        display: inline;
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-collapsed);
+    }
+
+    .app-header {
+        padding: 15px;
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .page-title {
+        font-size: 18px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .view-container {
+        padding: 15px;
+    }
+
+    .calendar-header {
+        flex-wrap: wrap;
+    }
+
+    .calendar-header-right {
+        flex-wrap: wrap;
+    }
+
+    .calendar-weekdays {
+        font-size: 10px;
+    }
+
+    .weekday {
+        padding: 10px 5px;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 5px;
+    }
+
+    .day-number {
+        font-size: 11px;
+    }
+
+    .appointment-item {
+        font-size: 9px;
+        padding: 3px 5px;
+    }
+
+    .dashboard-filters {
+        flex-direction: column;
+    }
+
+    .filter-input {
+        width: 100%;
+    }
+
+    .table-container {
+        overflow-x: scroll;
+    }
+
+    .appointments-table {
+        min-width: 800px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendar-days {
+        grid-template-columns: repeat(7, minmax(40px, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 50px;
+        padding: 3px;
+    }
+
+    .day-number {
+        font-size: 10px;
+    }
+
+    .appointment-item-title {
+        font-size: 8px;
+    }
+
+    .appointment-item-time {
+        font-size: 7px;
+    }
+
+    .appointments-table th,
+    .appointments-table td {
+        font-size: 11px;
+        padding: 8px;
+    }
+}
+
+@media print {
+    .sidebar,
+    .app-header,
+    .modal,
+    .btn,
+    .dashboard-filters {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .calendar-grid,
+    .appointment-details {
+        box-shadow: none;
+    }
+}

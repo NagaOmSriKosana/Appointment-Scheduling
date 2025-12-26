@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPMINDS - Appointment Scheduling</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="CAPMINDS" class="logo-img">
+                    <span>CAPMINDS</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="sidebar-collapse" id="sidebarCollapse" aria-label="Toggle sidebar">
+                    &laquo;
+                </button>
+                <a href="#" class="nav-item active" id="calendarNav">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="3" y="4" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M3 8H17" stroke="currentColor" stroke-width="2"/>
+                        <path d="M7 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M13 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Calendar</span>
+                </a>
+                <a href="#" class="nav-item" id="dashboardNav">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                        <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                        <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                        <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="app-header">
+                <h1 class="page-title" id="pageTitle">Calendar</h1>
+                <button class="btn btn-primary" id="bookAppointmentBtn">
+                    <span>+</span> Book Appointment
+                </button>
+            </header>
+
+            <div class="view-container" id="calendarView">
+                <div class="calendar-card">
+                    <div class="calendar-top">
+                        <div class="calendar-header">
+                            <button class="btn-icon control-btn" id="prevMonth">&lt;</button>
+                            <div class="calendar-title">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <rect x="2" y="3" width="12" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <span id="currentMonth">January 18-2023</span>
+                            </div>
+                            <button class="btn-icon control-btn" id="nextMonth">&gt;</button>
+                            <button class="btn btn-secondary" id="todayBtn">Today</button>
+                            <select class="view-select" id="viewSelect">
+                                <option value="month">Month</option>
+                                <option value="week">Week</option>
+                                <option value="day">Day</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <div class="doctor-line"></div>
+                        <span id="doctorNameDisplay">James Marry</span>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekdays">
+                            <div class="weekday">SUNDAY</div>
+                            <div class="weekday">MONDAY</div>
+                            <div class="weekday">TUESDAY</div>
+                            <div class="weekday">WEDNESDAY</div>
+                            <div class="weekday">THURSDAY</div>
+                            <div class="weekday friday">FRIDAY</div>
+                            <div class="weekday">SATURDAY</div>
+                        </div>
+                        <div class="calendar-days" id="calendarDays"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-container hidden" id="dashboardView">
+                <div class="dashboard-card" id="dashboardCard">
+                    <div class="dashboard-header">
+                        <h2>Practice Dashboard</h2>
+                        <div class="dashboard-filters">
+                            <input type="text" class="filter-input search-input" id="patientSearch" placeholder="Patient Search">
+                            <input type="text" class="filter-input search-input" id="doctorSearch" placeholder="Doctor Search">
+                            <input type="date" class="filter-input" id="dateFrom">
+                            <input type="date" class="filter-input" id="dateTo">
+                            <button class="btn btn-primary" id="updateFilter">Update</button>
+                        </div>
+                    </div>
+                    <div class="appointment-details">
+                        <h3>Appointment Details</h3>
+                        <div class="table-container">
+                            <table class="appointments-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Hospital</th>
+                                        <th>Specialty</th>
+                                        <th>Select Date</th>
+                                        <th>Select Time</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Appointment</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form class="appointment-form" id="appointmentForm">
+                <input type="hidden" id="appointmentId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M3 14C3 11 5 9 8 9C11 9 13 11 13 14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            Patient Name
+                        </label>
+                        <input type="text" id="patientName" placeholder="Patient Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M3 14C3 11 5 9 8 9C11 9 13 11 13 14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            Doctor Name
+                        </label>
+                        <input type="text" id="doctorNameInput" placeholder="Doctor Name" list="doctorList" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M8 2V8L11 11" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            Hospital Name
+                        </label>
+                        <input type="text" id="hospitalName" placeholder="Hospital Name" list="hospitalList" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            Specialty
+                        </label>
+                        <input type="text" id="specialty" placeholder="Specialty" list="specialtyList" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <rect x="2" y="3" width="12" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            Select Date
+                        </label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            Select Time
+                        </label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Reason</label>
+                    <textarea id="reason" placeholder="Reason" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+                <datalist id="doctorList">
+                    <option value="Dr. James Marry"></option>
+                    <option value="Dr. Sarah Lee"></option>
+                    <option value="Dr. Michael Chen"></option>
+                    <option value="Dr. Priya Patel"></option>
+                    <option value="Dr. Robert Singh"></option>
+                </datalist>
+                <datalist id="hospitalList">
+                    <option value="CityCare Hospital"></option>
+                    <option value="Green Valley Clinic"></option>
+                    <option value="Riverbend Medical Center"></option>
+                    <option value="Sunrise Health"></option>
+                    <option value="Lakeside Hospital"></option>
+                </datalist>
+                <datalist id="specialtyList">
+                    <option value="Cardiology"></option>
+                    <option value="Orthopedics"></option>
+                    <option value="Pediatrics"></option>
+                    <option value="Neurology"></option>
+                    <option value="General Medicine"></option>
+                </datalist>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
